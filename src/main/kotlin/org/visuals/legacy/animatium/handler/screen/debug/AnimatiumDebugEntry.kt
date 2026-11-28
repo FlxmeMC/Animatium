@@ -36,6 +36,9 @@ class AnimatiumDebugEntry : DebugScreenEntry {
     ) {
         val list = arrayListOf<String>()
         list.add("Animatium " + AnimatiumConstants.VERSION + (if (AnimatiumConstants.IS_DEVELOPMENT) " - Development Version (" + AnimatiumConstants.DEVELOPMENT_VERSION + ")" else ""))
+        if (Animatium.serverDisabled) {
+            list.add("Disabled by server")
+        }
         if (ServerFeatureManager.ENABLED_SERVER_FEATURES.isNotEmpty()) {
             list.add("Enabled Server Features:")
             for (feature in ServerFeatureManager.ENABLED_SERVER_FEATURES) {

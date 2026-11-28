@@ -23,6 +23,7 @@ import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import org.visuals.legacy.animatium.config.AnimatiumConfig
 import org.visuals.legacy.animatium.handler.rendering.lighting.LegacyDiffuseLighting
+import org.visuals.legacy.animatium.handler.rendering.updateOverlayTint
 import org.visuals.legacy.animatium.handler.screen.debug.AnimatiumDebugEntry
 import org.visuals.legacy.animatium.handler.screen.debug.AnimatiumEyeHeightDebugEntry
 import org.visuals.legacy.animatium.util.ToastUtil
@@ -40,15 +41,35 @@ object Animatium {
         }
 
     @JvmStatic
-    fun isEnabled(): Boolean = enabled
+    @Volatile
+    var serverDisabled = false
+        private set
 
     @JvmStatic
-    fun reload() {
+    fun isEnabled(): Boolean = enabled && !serverDisabled
+
+    @JvmStatic
+    fun setServerDisabled(disabled: Boolean) {
+        val wasEnabled = isEnabled()
+        serverDisabled = disabled
+        if (wasEnabled != isEnabled()) {
+            reload(notify = false)
+        }
+    }
+
+    @JvmStatic
+    @JvmOverloads
+    fun reload(notify: Boolean = true) {
         val minecraft = Minecraft.getInstance()
         minecraft.levelRenderer.allChanged()
-        LegacyDiffuseLighting.refresh()
+        if (LegacyDiffuseLighting.updateLightingInvoker != null) {
+            LegacyDiffuseLighting.refresh()
+        }
         reinitializeInventorySlots()
-        ToastUtil.send(Component.literal("Mod reloaded.").withStyle(ChatFormatting.GREEN))
+        updateOverlayTint()
+        if (notify) {
+            ToastUtil.send(Component.literal("Mod reloaded.").withStyle(ChatFormatting.GREEN))
+        }
     }
 
     @JvmStatic

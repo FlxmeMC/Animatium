@@ -14,6 +14,7 @@
 
 package org.visuals.legacy.animatium.handler.server_features
 
+import org.visuals.legacy.animatium.Animatium
 import org.visuals.legacy.animatium.handler.config.bundle.ConfigBundles
 import org.visuals.legacy.animatium.util.isSingleplayer
 
@@ -23,6 +24,7 @@ object ServerFeatureManager {
 
     @JvmStatic
     fun isPresent(feature: ServerFeature): Boolean {
+        if (!Animatium.isEnabled()) return false
         if (isSingleplayer()) {
             for (entry in ConfigBundles.EXTRAS.entries()) {
                 if (entry.name() == feature.identifier.path) {
