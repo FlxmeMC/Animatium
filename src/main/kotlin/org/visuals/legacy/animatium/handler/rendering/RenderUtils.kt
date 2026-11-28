@@ -20,6 +20,7 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.renderer.texture.OverlayTexture
+import org.visuals.legacy.animatium.Animatium
 import org.visuals.legacy.animatium.config.AnimatiumConfig
 import org.visuals.legacy.animatium.mixins.accessor.GameRendererAccessor
 import org.visuals.legacy.animatium.mixins.accessor.OverlayTextureAccessor
@@ -111,9 +112,10 @@ fun setOverlayColor(color: Int) {
 }
 
 fun updateOverlayTint(style: DamageTintSetting = AnimatiumConfig.instance().other.damageTintStyle) {
-    if (style == DamageTintSetting.VANILLA) {
+    val effective = if (Animatium.isEnabled()) style else DamageTintSetting.VANILLA
+    if (effective == DamageTintSetting.VANILLA) {
         resetOverlayTexture()
     } else {
-        setOverlayColor(style.getColor(1.0F))
+        setOverlayColor(effective.getColor(1.0F))
     }
 }

@@ -60,6 +60,7 @@ Allows the server to enable/disable server-only features that enhance gameplay.
 | animatium:config_data  | Server    | Bundle Count        | Byte               |                                                                                     |
 |                        |           | Bundle Entry*       | Bundle Entry (x)^* |                                                                                     |
 | animatium:set_features | Client    | Features List       | EnumSet\<Feature\> | List of server-features the client should use currently.                            |
+| animatium:set_enabled  | Client    | Enabled             | Boolean            | Enable (`true`) or temporarily disable (`false`) Animatium for the current server/mode. Resets on disconnect or server switch without modifying the user's saved config. |
 
 NOTE: As of 3.1 for now, 'animatium:config_data' is never sent as its been disabled for now.
 
