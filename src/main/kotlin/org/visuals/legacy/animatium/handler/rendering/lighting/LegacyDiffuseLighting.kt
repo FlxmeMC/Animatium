@@ -20,6 +20,7 @@ import net.minecraft.util.Mth
 import org.joml.Matrix4f
 import org.joml.Vector3f
 import org.joml.Vector3fc
+import org.visuals.legacy.animatium.Animatium
 import org.visuals.legacy.animatium.config.AnimatiumConfig
 import org.visuals.legacy.animatium.mixins.accessor.GameRendererAccessor
 
@@ -53,7 +54,7 @@ object LegacyDiffuseLighting {
 
     @JvmStatic
     fun update(lighting: Lighting) {
-        if (AnimatiumConfig.instance().other.legacyDiffuseLighting) {
+        if (Animatium.isEnabled() && AnimatiumConfig.instance().other.legacyDiffuseLighting) {
             this.updateDiffuse(lighting, Lighting.Entry.PLAYER_SKIN, UI_ENTITY_MATRIX)
             this.updateDiffuse(lighting, Lighting.Entry.ENTITY_IN_UI, UI_ENTITY_MATRIX)
             this.updateDiffuse(lighting, Lighting.Entry.ITEMS_3D, UI_ITEM_MATRIX)

@@ -29,12 +29,15 @@ class OffSubCommand : Command<FabricClientCommandSource> {
 
     override fun run(context: CommandContext<FabricClientCommandSource>): Int {
         val source = context.getSource()
-        if (!Animatium.isEnabled()) {
+        if (!Animatium.enabled) {
             source.sendFeedback(Component.literal("Mod is already disabled!").withStyle(ChatFormatting.YELLOW))
         } else {
+            val wasActive = Animatium.isEnabled()
             source.sendFeedback(Component.literal("Mod disabled.").withStyle(ChatFormatting.RED))
             Animatium.enabled = false
-            Animatium.reload()
+            if (wasActive) {
+                Animatium.reload()
+            }
         }
 
         return Command.SINGLE_SUCCESS
